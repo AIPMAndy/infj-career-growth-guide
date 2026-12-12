@@ -44,4 +44,147 @@ main{max-width:1100px;margin:auto;padding:32px 24px 72px}.eyebrow{font-size:12px
 </main>
 <footer><div>© 2026 AI 酋长 Andy · 星觉科技 · 免费开源工具，咨询自愿，不承诺晋升结果。<p><strong>微信 AIPMAndy</strong>（可手动复制） · <a href="https://metaver.vip/">个人官网</a><a href="https://www.a6no1.cn/">公司官网</a><a href="https://metaver.vip/services">服务入口</a><a href="https://github.com/AIPMAndy/infj-career-growth-guide">GitHub / 提交反馈</a></p></div></footer>
 <script src="evidence.js"></script>
+<script>
+// Keep the original exercises and storage formats. Localize controls, never free text entered by readers.
+(() => {
+  const params = new URLSearchParams(location.search);
+  let lang = params.get('lang');
+  if (!lang) {
+    try { lang = localStorage.getItem('freekit.career.language'); } catch {}
+  }
+  if (lang ? lang !== 'en' : /^zh/i.test(navigator.language)) return;
+  document.documentElement.lang='en';
+  document.title = "Promotion evidence log · Andy";
+  const terms = {
+    "主导航": "Main navigation",
+    "INFJ / CAREER · 实操工具": "INFJ / CAREER · TOOL",
+    "作品图鉴": "Back to library",
+    "7 / 30 天路线": "7 / 30 days",
+    "34 页 PDF": "PDF · 34 pages",
+    "咨询服务": "Consulting",
+    "晋升谈话，要带证据。": "Bring evidence to a promotion review.",
+    "把“我干了很多活”整理成": "Record ",
+    "做了什么、产生什么结果、证据在哪里": "your actions, the outcome and the source",
+    "。不打分、不预测升职或加薪，不把教学示例冒充真实绩效。": ". This log does not predict promotions or pay. Keep examples separate from real achievements.",
+    "仅录入": "Use only ",
+    "你有权记录": "non-confidential facts you may record",
+    "的非保密事实。避免客户姓名、身份证号、商业秘密和未经授权的内部链接；本工具没有后端，记录保存在当前浏览器。换设备或清缓存可能丢失，建议及时导出备份。": ". Avoid client names, personal identifiers, trade secrets and private links. Records stay in this browser. Export a backup before clearing data or changing devices.",
+    "01 / 写下一条真实贡献": "01 / Log a contribution",
+    "成果日期 *": "Date *",
+    "项目 / 工作主题 *": "Project or responsibility *",
+    "填写真实项目或职责，不含敏感名称": "Avoid sensitive names",
+    "我亲自做了什么 *": "Your contribution *",
+    "写可核验的动作、负责范围及与团队贡献的边界": "Describe the actions you took and your role on the team.",
+    "实际结果 / 可核验指标 *": "Verifiable outcome *",
+    "原始数据、对比基准或明确写「尚无量化结果」；不要估算造数": "Use a baseline and an actual result, or note that you have no figures yet.",
+    "证据链接（可选，需公开且可分享的 HTTPS URL）": "Evidence link (optional, public HTTPS only)",
+    "输入的链接不会自动验证真实性或公开权限，提交前自行核查。": "Check the source and sharing permission before saving. Links are not verified.",
+    "保存到本机": "Save on this device",
+    "清空输入": "Clear form",
+    "最多 100 条；无需注册": "Up to 100 entries. No sign-in.",
+    "02 / 我的证据清单": "02 / Evidence log",
+    "0 条": "0 entries",
+    "按日期倒序；CSV 用于自行备份与面谈准备，无法代替原始证据。": "Newest first. The CSV is a backup for review. Keep the original evidence.",
+    "导出 CSV": "Export CSV",
+    "确认清空全部": "Clear all with confirmation",
+    "搜索项目、贡献或结果": "Find a project, action or outcome",
+    "只在当前浏览器筛选": "Search this device",
+    "03 / 用好你的证据": "03 / Prepare for the conversation",
+    "先问上级正式的晋升标准，再针对“岗位要求—个人动作—实际结果—原始凭证”逐项补证。对团队成果说明自己的角色；对没有数据的贡献直说尚待核实。与": "Ask for the promotion criteria and connect each one to an action, outcome and source. Explain your own role and flag missing measurements. Use the ",
+    "原版职业证据模板": "original evidence template",
+    "一起使用，不把作品观点当作实证研究。": " for context. A story is only an illustration.",
+    "作者：AI 酋长 Andy · 网站更新：2026-11-22 · 来源：": "Andy · Updated 22 November 2026 · ",
+    "本项目公开源码": "Project source",
+    "原始行动指南": "Original guide",
+    "© 2026 AI 酋长 Andy · 星觉科技 · 免费开源工具，咨询自愿，不承诺晋升结果。": "© 2026 Andy · 星觉科技 · Free tool. Coaching is optional. Results cannot be guaranteed.",
+    "微信 AIPMAndy": "WeChat AIPMAndy",
+    "（可手动复制） ·": " (select to copy) · ",
+    "个人官网": "Personal site",
+    "公司官网": "Company site",
+    "服务入口": "Services",
+    "GitHub / 提交反馈": "GitHub / Feedback",
+    "输入太长，请缩短后重试。": "Shorten the entry and try again.",
+    "请选择真实、非未来的成果日期。": "Choose a valid date no later than today.",
+    "请填写项目、本人贡献和实际结果；未知结果请如实注明。": "Enter the project, your contribution and the result. Mark any unknowns.",
+    "证据链接仅接受 HTTPS 完整地址。": "Use a full HTTPS link.",
+    "无法读取本机记录，可能是隐私模式或存储不可用。": "Cannot read records. Check private browsing or storage settings.",
+    "保存失败：浏览器本机存储不可用或容量已满。请及时导出已有记录。": "Not saved. Browser storage is unavailable or full. Export your existing entries.",
+    "当前筛选没有结果。": "No matching entries.",
+    "暂无记录。先保存一条有权公开的真实工作成果。": "No entries yet. Add a contribution you have permission to share.",
+    "本人贡献": "Your contribution",
+    "实际结果": "Outcome",
+    "证据（用户填报）": "Evidence you provided",
+    "查看原始链接": "View source",
+    "删除这条": "Remove entry",
+    "该条本机记录已删除。": "Entry removed from this browser.",
+    "最多保存 100 条。先导出并清理旧记录。": "Limit of 100 entries reached. Export a backup before removing entries.",
+    "相同记录已存在，无需重复保存。": "This entry already exists.",
+    "已保存到当前浏览器。建议定期导出 CSV 备份。": "Saved in this browser. Export a CSV for backup.",
+    "无法保存记录。": "Could not save this entry.",
+    "当前没有可导出的记录。": "No entries to export.",
+    "已生成本机 CSV，请妥善保管其中的工作信息。": "CSV ready. Keep it private.",
+    "目前没有记录。": "No entries yet.",
+    "已清空本机台账。": "Local log cleared."
+};
+  const translate = text => {
+    const key = text.trim();
+    if(Object.prototype.hasOwnProperty.call(terms,key)) return text.replace(key,()=>terms[key]);
+    return text
+      .replace(/^(\d+ \/ \d+) 条（最多 100 条）$/, '$1 entries (limit 100)')
+      .replace(/^(\d+ \/ \d+) (已完成|完成)$/, '$1 done')
+      .replace(/ \/ 小时$/, ' per hour')
+      .replace(/^持续年度税前现金差额：/m, 'Annual change before tax  ')
+      .replace(/^第一个12个月相对留任的税前净差额：/m, 'Change in the first year  ')
+      .replace(/^空窗损失与一次性成本减去签约金：/m, 'Lost income and costs less bonus  ')
+      .replace(/^入职后回本周期：(\d+) 个月（整数向上取整）/m, 'Break-even after starting  $1 months (rounded up)')
+      .replace(/持续年度增量不为正，按此假设无法靠现金差额收回成本/g, 'With no positive increase, these costs cannot be recovered.');
+  };
+  function textNode(node) {
+    const el = node.parentElement;
+    if (!el || el.closest('script,style,textarea,svg,[contenteditable],#entries h3,#entries dd:not(:has(a)),#records .record div,#result strong')) return;
+    if (el.closest('#entries article') && !el.matches('button,a,dt')) return;
+    if (document.getElementById('decisionForm') && el.closest('#result')) return;
+    const translated=translate(node.data);
+    if (translated!==node.data) node.data=translated;
+  }
+  function localize(node) {
+    if (node.nodeType===Node.TEXT_NODE) return textNode(node);
+    if (node.nodeType!==Node.ELEMENT_NODE) return;
+    const walker=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) textNode(walker.currentNode);
+    for (const el of [node,...node.querySelectorAll('[aria-label],[placeholder],[title]')]) {
+      if (el.closest('#records,#entries')) continue;
+      for (const attr of ['aria-label','placeholder','title']) {
+        const value=el.getAttribute(attr);
+        if (value) el.setAttribute(attr,translate(value));
+      }
+    }
+  }
+  localize(document.body);
+  new MutationObserver(records=>{
+    for(const r of records) {
+      if(r.type==='characterData') textNode(r.target);
+      else r.addedNodes.forEach(localize);
+    }
+  }).observe(document.body,{childList:true,subtree:true,characterData:true});
+  document.querySelectorAll('a[href]').forEach(a=>{
+    const ref=a.getAttribute('href');
+    if (/^(?:\.\/(?:index\.html)?|index\.html)(#.*)?$/.test(ref)) {
+      const back=new URL('index.html',location.href);
+      back.searchParams.set('lang','en');
+      const topic=params.get('topic');
+      if (topic && /^[a-z0-9-]{1,32}$/.test(topic)) back.searchParams.set('topic',topic);
+      back.hash=a.hash;
+      a.href=back.href;
+    } else if (/^(?:decision|plan)\.html(#.*)?$/.test(ref)) {
+      const path=new URL(a.href);path.searchParams.set('lang','en');a.href=path.href;
+    } else if (/^(?!https?:)[^?#]*\.(?:html|md|pdf)(#.*)?$/.test(ref)) {
+      a.target='_blank';
+      a.rel='noopener';
+      a.title='Original in Chinese · Close the new tab to return';
+    }
+  });
+})();
+
+</script>
 </body></html>

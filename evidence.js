@@ -126,7 +126,7 @@
       del.className = 'secondary danger';
       del.textContent = '删除这条';
       del.addEventListener('click', () => {
-        if (window.confirm('只删除这条本地记录？此操作无法撤销。')) {
+        if (window.confirm((document.documentElement.lang==='en'?"Remove this entry from this browser? This cannot be undone.":'只删除这条本地记录？此操作无法撤销。'))) {
           if (persist(rows.filter(x => x.id !== r.id))) {
             render();
             show('该条本机记录已删除。');
@@ -170,7 +170,7 @@
   });
   $('clear').addEventListener('click', () => {
     if (!rows.length) return show('目前没有记录。');
-    if (!window.confirm('确认清空所有 ' + rows.length + ' 条本机记录？请先导出备份。')) return;
+    if (!window.confirm(document.documentElement.lang==='en'?'Clear all '+rows.length+' entries? Export a backup first.':'确认清空所有 ' + rows.length + ' 条本机记录？请先导出备份。')) return;
     if (persist([])) { render(); show('已清空本机台账。'); }
   });
   $('when').max = localDay();
