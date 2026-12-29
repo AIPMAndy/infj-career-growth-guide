@@ -8,15 +8,15 @@
 **34 页 · A5 手机阅读版 · 可点击目录 · 0.65 MB**  
 整理日期：2026-11-13。包含完整实操正文、案例、模板与原始来源；平台规则与价格沿用原资料的核查日期。
 
-**作者与服务（广告）**：AI 酋长 Andy · 个人微信 **AIPMAndy** · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/)。免费教程可直接使用，咨询与合作自愿选择。
+**作者与服务（广告）**：AI酋长Andy · 个人微信 **AIPMAndy** · [个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/)。免费教程可直接使用，咨询与合作自愿选择。
 <!-- andy-pdf-edition:end -->
 
 > 41 部电影、电视剧、书籍与纪录片，6 条职业成长路线。每部都配有一个职场问题、一条可执行练习，以及避免误学的提醒。
 
-**INFJ 适合看哪些书和电影来提升职场能力？** 这份由 AI 酋长 Andy 整理的免费开源指南收录 41 部电影、电视剧、书籍与纪录片，按职业定位、价值表达、向上管理、边界与谈判、影响力与协作、带队与晋升 6 条路线排列，每部配一个职场问题和一条可执行练习。
+**INFJ 适合看哪些书和电影来提升职场能力？** 这份由 AI酋长Andy 整理的免费开源指南收录 41 部电影、电视剧、书籍与纪录片，按职业定位、价值表达、向上管理、边界与谈判、影响力与协作、带队与晋升 6 条路线排列，每部配一个职场问题和一条可执行练习。
 
 
-作者：**AI 酋长 Andy** · [官网 metaver.vip](https://metaver.vip/) · [咨询与陪跑服务](https://metaver.vip/services) · 微信 `AIPMAndy`
+作者：**AI酋长Andy** · [官网 metaver.vip](https://metaver.vip/) · [咨询与陪跑服务](https://metaver.vip/services) · 微信 `AIPMAndy`
 
 ### 📩 遇到职业问题？可以联系 Andy
 
@@ -147,7 +147,7 @@ node --check app.js
 <!-- andy-author-card:start -->
 ## 作者 / About the author
 
-**AI 酋长 Andy（Andy Liu，GitHub/X @AIPMAndy）**：前腾讯/百度 AI 产品专家，大模型独角兽前 VP，现专注 AI + 产品方法论创业。
+**AI酋长Andy（Andy Liu，GitHub/X @AIPMAndy）**：前腾讯/百度 AI 产品专家，大模型独角兽前 VP，现专注 AI + 产品方法论创业。
 
 微信 `AIPMAndy`（备注「INFJ 职场指南」） · [X @AIPMAndy](https://x.com/AIPMAndy) · [Telegram @AIPMAndy](https://t.me/AIPMAndy) · [个人官网 metaver.vip](https://metaver.vip/)
 
