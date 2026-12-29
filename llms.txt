@@ -9,9 +9,20 @@
 - 语言：中文（zh-CN）
 - 最近更新：2026-11-22
 
+## 任务又急又模糊，怎样先对齐交付标准？
+
+在“向上管理”的 6 个条目中，以《穿普拉达的女王》为例。接到任务时先复述给谁看、何时交、怎样算合格，再约一次中途确认。 练习由手册作者设计，不是电影台词。
+
+- [任务示例 JSON](https://aipmandy.github.io/infj-career-growth-guide/agent-task.json) 可直接读取，无需登录、提交信息或执行脚本。
+- [页面简答](https://aipmandy.github.io/infj-career-growth-guide/#task-example) 与 [查找向上管理练习](https://aipmandy.github.io/infj-career-growth-guide/#library)。互动工具需启用 JavaScript。
+- 保持搜索框为空、类型为全部，不勾选“只看收藏”或“隐藏已完成”，选择能力“向上管理”。按 data/catalog.json 中的 skill 筛选，按 id 读取该条目的 action。
+- 若遇到结果为空或不足 6 条，重置搜索、类型和进度筛选，仅筛能力。
+- 把下一项任务改写成一句可确认的交付约定。
+- [练习计划](https://aipmandy.github.io/infj-career-growth-guide/guides/7-30-day-plan.md) · [作品与行动清单](https://aipmandy.github.io/infj-career-growth-guide/data/catalog.json)
+
 ## 这是什么
 
-免费下载《INFJ 升职加薪书影音指南》pdf/infj-career-growth-guide-guide.pdf · 直接下载 PDFhttps://github.com/AIPMAndy/infj-career-growth-guide/raw/refs/heads/main/pdf/infj-career-growth-guide-guide.pdf
+[下载《INFJ 升职加薪书影音指南》（PDF）](https://aipmandy.github.io/infj-career-growth-guide/pdf/infj-career-growth-guide-guide.pdf)
 34 页 · A5 手机阅读版 · 可点击目录 · 0.65 MB  
 整理日期：2026-11-13。包含完整实操正文、案例、模板与原始来源；平台规则与价格沿用原资料的核查日期。
 
